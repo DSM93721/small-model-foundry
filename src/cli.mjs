@@ -13,7 +13,7 @@ import { appendTrace } from './trace.mjs';
 import { buildTrainingPlan, runTraining } from './training.mjs';
 import { loadWorkspace } from './workspace.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const BOOLEAN_FLAGS = new Set(['run', 'overwrite', 'no-trace', 'raw', 'online', 'help', 'json', 'force', 'quiet', 'summary-only', 'no-fail']);
 
 function parseFlags(argv) {
@@ -421,7 +421,7 @@ async function cmdDoctor(root, flags) {
     const apiKey = ws.config.base.apiKeyEnv ? process.env[ws.config.base.apiKeyEnv] : undefined;
     try {
       const response = await fetch(url, {
-        headers: { 'user-agent': 'small-model-foundry/0.1.0', ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
+        headers: { 'user-agent': 'small-model-foundry/0.2.0', ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
         signal: AbortSignal.timeout(ws.config.base.requestTimeoutMs),
       });
       const text = await response.text();

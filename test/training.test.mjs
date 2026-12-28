@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeExpert, makeWorkspace } from './helpers.mjs';
-import { buildTrainingPlan, runTraining } from '../src/training.mjs';
+import { buildTrainingPlan, runTraining, runTrainingAsync } from '../src/training.mjs';
 import { verifyAdapterLock } from '../src/runtime.mjs';
 import { loadWorkspace } from '../src/workspace.mjs';
 
@@ -146,4 +146,31 @@ test('training failures are typed: missing base, missing trainer, exit code, and
     () => runTraining({ ws, expert: ws.byId.get('trainee'), stdio: 'pipe' }),
     (error) => error.code === 'BASE_MODEL_REQUIRED',
   );
+});
+
+test('runTrainingAsync completes a real child process and can be cancelled', async (t) => {
+  const { root, baseModel } = trainingWorkspace(t);
+  const script = path.join(root, 'async-trainer.mjs');
+  fs.writeFileSync(script, [
+    "import fs from 'node:fs';",
+    "import path from 'node:path';",
+    "const out = process.argv[process.argv.indexOf('--out') + 1];",
+    "if (process.argv.includes('--hang')) setInterval(() => {}, 1000);",
+    "else { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, 'ASYNC-ADAPTER'); }",
+  ].join('\n'));
+  setCommand(root, [process.execPath, script, '--out', '{output}']);
+  let ws = loadWorkspace(root);
+  const result = await runTrainingAsync({ ws, expert: ws.byId.get('trainee'), baseModel });
+  assert.equal(result.status, 'adapter-built');
+  assert.equal(result.adapter.bytes, Buffer.byteLength('ASYNC-ADAPTER'));
+  assert.equal(fs.existsSync(result.plan.outputFile + '.lock.json'), true);
+
+  fs.rmSync(result.plan.outputFile);
+  fs.rmSync(result.plan.outputFile + '.lock.json');
+  setCommand(root, [process.execPath, script, '--out', '{output}', '--hang']);
+  ws = loadWorkspace(root);
+  const controller = new AbortController();
+  const pending = runTrainingAsync({ ws, expert: ws.byId.get('trainee'), baseModel, signal: controller.signal });
+  setTimeout(() => controller.abort(), 150);
+  await assert.rejects(pending, (error) => error.code === 'ABORTED');
 });

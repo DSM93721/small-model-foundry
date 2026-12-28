@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fail } from './errors.mjs';
 import { prepareDataset } from './dataset.mjs';
 import { adapterPaths, lockAdapter } from './runtime.mjs';
@@ -171,18 +171,7 @@ export function buildTrainingPlan({
   };
 }
 
-export function runTraining({
-  ws,
-  expert,
-  baseModel,
-  trainer,
-  overwrite = false,
-  timeoutMs = 24 * 60 * 60 * 1000,
-  env = process.env,
-  spawn = spawnSync,
-  stdio = 'inherit',
-  now = () => new Date().toISOString(),
-}) {
+function prepareTrainingExecution({ ws, expert, baseModel, trainer, overwrite = false, env = process.env }) {
   const preflight = buildTrainingPlan({ ws, expert, baseModel, trainer, overwrite, env });
   if (!preflight.baseModel) fail('BASE_MODEL_REQUIRED', 'Provide --base-model or set training.baseModelPath / base.modelPath');
   if (!fs.existsSync(preflight.baseModel) || !fs.statSync(preflight.baseModel).isFile()) {
@@ -209,26 +198,11 @@ export function runTraining({
   if (preflight.backend === 'custom-command' && path.isAbsolute(executable) && !fs.existsSync(executable)) {
     fail('TRAINER_NOT_FOUND', `Custom training command executable was not found: ${executable}`);
   }
-  const startedAt = now();
-  const start = performance.now();
-  const run = spawn(executable, command.slice(1), {
-    cwd: ws.root,
-    env,
-    stdio,
-    timeout: timeoutMs,
-    windowsHide: true,
-    shell: false,
-  });
-  if (run.error) {
-    fail('TRAINING_LAUNCH_FAILED', `Could not launch trainer: ${run.error.message}`, { executable });
-  }
-  if (run.status !== 0) {
-    fail('TRAINING_FAILED', `Trainer exited with status ${run.status}${run.signal ? ` (signal ${run.signal})` : ''}`, {
-      executable,
-      status: run.status,
-      signal: run.signal ?? null,
-    }, 1);
-  }
+  return { preflight, outputFile, executable, command };
+}
+
+function finalizeTrainingRun({ ws, expert, preflight, command, startedAt, start, now }) {
+  const outputFile = preflight.outputFile;
   if (!fs.existsSync(outputFile) || !fs.statSync(outputFile).isFile() || fs.statSync(outputFile).size === 0) {
     fail('TRAINING_NO_ADAPTER', 'Trainer exited successfully but did not produce a non-empty adapter file', {
       expected: preflight.outputRelative,
@@ -252,4 +226,98 @@ export function runTraining({
   delete result.plan.dryRun;
   fs.writeFileSync(path.join(metaDir, 'result.json'), JSON.stringify(result, null, 2) + '\n');
   return result;
+}
+
+export function runTraining({
+  ws,
+  expert,
+  baseModel,
+  trainer,
+  overwrite = false,
+  timeoutMs = 24 * 60 * 60 * 1000,
+  env = process.env,
+  spawn = spawnSync,
+  stdio = 'inherit',
+  now = () => new Date().toISOString(),
+}) {
+  const { preflight, outputFile, executable, command } = prepareTrainingExecution({ ws, expert, baseModel, trainer, overwrite, env });
+  const startedAt = now();
+  const start = performance.now();
+  const run = spawn(executable, command.slice(1), {
+    cwd: ws.root,
+    env,
+    stdio,
+    timeout: timeoutMs,
+    windowsHide: true,
+    shell: false,
+  });
+  if (run.error) {
+    fail('TRAINING_LAUNCH_FAILED', `Could not launch trainer: ${run.error.message}`, { executable });
+  }
+  if (run.status !== 0) {
+    fail('TRAINING_FAILED', `Trainer exited with status ${run.status}${run.signal ? ` (signal ${run.signal})` : ''}`, {
+      executable,
+      status: run.status,
+      signal: run.signal ?? null,
+    }, 1);
+  }
+  return finalizeTrainingRun({ ws, expert, preflight, command, startedAt, start, now });
+}
+
+/** Non-blocking trainer execution for tool hosts; cancellation kills the child process. */
+export async function runTrainingAsync({
+  ws,
+  expert,
+  baseModel,
+  trainer,
+  overwrite = false,
+  timeoutMs = 24 * 60 * 60 * 1000,
+  env = process.env,
+  stdio = 'ignore',
+  signal,
+  now = () => new Date().toISOString(),
+}) {
+  const { preflight, executable, command } = prepareTrainingExecution({ ws, expert, baseModel, trainer, overwrite, env });
+  if (signal?.aborted) fail('ABORTED', 'Training was aborted before launch');
+  const startedAt = now();
+  const start = performance.now();
+  const child = spawn(executable, command.slice(1), {
+    cwd: ws.root,
+    env,
+    stdio,
+    timeout: timeoutMs,
+    windowsHide: true,
+    shell: false,
+  });
+  if (child.stdout?.resume) child.stdout.resume();
+  if (child.stderr?.resume) child.stderr.resume();
+  const outcome = await new Promise((resolve) => {
+    let settled = false;
+    let aborted = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener('abort', onAbort);
+      resolve(value);
+    };
+    const onAbort = () => {
+      aborted = true;
+      try { child.kill(); } catch { /* already gone */ }
+    };
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+    child.on('error', (error) => finish({ error }));
+    child.on('close', (code, closeSignal) => finish({ code, signal: closeSignal, aborted }));
+  });
+  if (outcome.aborted || signal?.aborted) fail('ABORTED', 'Training was aborted and its child process was signalled');
+  if (outcome.error) {
+    fail('TRAINING_LAUNCH_FAILED', `Could not launch trainer: ${outcome.error.message}`, { executable });
+  }
+  if (outcome.code !== 0) {
+    fail('TRAINING_FAILED', `Trainer exited with status ${outcome.code}${outcome.signal ? ` (signal ${outcome.signal})` : ''}`, {
+      executable,
+      status: outcome.code,
+      signal: outcome.signal ?? null,
+    }, 1);
+  }
+  return finalizeTrainingRun({ ws, expert, preflight, command, startedAt, start, now });
 }

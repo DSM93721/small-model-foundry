@@ -4,26 +4,28 @@
 
 [English](README.md) · [设计](docs/DESIGN.md) · [结构与 CLI](docs/SCHEMAS.md) · [训练](docs/TRAINING.md) · [评测](docs/EVALUATION.md) · [验证](docs/VERIFICATION.md)
 
-`smf` 是一个零运行时依赖的 Node.js 工具，面向希望**让大模型训练并调用本地小模型专家，同时不复制多个底座、也不把路由交给另一个模型**的智能体。它把四件事拆开：
+`smf` 是一个零运行时依赖的 Node.js 工具，面向希望**让大模型训练并调用本地小模型专家，同时不复制多个底座、也不把路由交给另一个模型**的智能体。它提供 CLI、可选 MCP stdio 服务和可安装的 DeepSeek Harness（DSH）Host bundle。它把四件事拆开：
 
 1. **共享底座**：一个 OpenAI 兼容端点、一套基座权重。
 2. **轻量专家**：提示适配器或 LoRA 适配器，带显式输出结构和预算。
 3. **确定性路由**：显式 id、条件匹配、唯一最高优先级、配置好的回退；并列冲突直接报错，不静默猜。
 4. **可审计证据**：与记录顺序无关的确定性数据切分、可检查的训练 argv、适配器 SHA-256 锁、类型化失败、默认只存哈希的调用轨迹，以及四模式对照评测。
 
-它提供 CLI 和可选的 MCP stdio 服务（`smf_route`、`smf_call`），让大模型通过结构化工具调用操作这套本地小模型栈。
+CLI 与 MCP stdio 服务（`smf_route`、`smf_call`）不依赖智能体框架即可运行。可选 DSH bundle 会在 DSH 工具目录注册 `smf_experts`、`smf_route`、`smf_call` 和 `smf_train`。
 
 ## 状态
 
-- **版本：** 0.1.0，MIT，无 npm 运行时依赖。
-- **测试：** `node --test` 52 项全部通过。
+- **版本：** 0.2.0，MIT，无 npm 运行时依赖。
+- **测试：** `node --test` 60 项全部通过，覆盖 DSH bundle 注册、HTTP/训练器取消、数据集重复输入回归和异步训练器执行。
+- **DSH 插件：** 可安装 Host bundle 已在 DSH 0.4.0-rc.1 的 desktop profile 中验证为 active；四个工具出现在真实工具目录，`smf_experts` 与 `smf_route` 已实际调用。默认工作区只有提示专家；`smf_train` 需要声明了可训练 LoRA 专家的工作区，见 [DSH 详情](docs/DETAIL.zh-CN.md)。
+- **真实本地训练：** Qwen2.5-0.5B-Instruct，CPU FP32，只对最后一个 Transformer 层的 LoRA 做训练（183,296 个可训练参数，占 494,216,064 的 0.0371%）。初始 24 步实验精确匹配 0/24；随后以更高学习率、更小批量从同一适配器继续 96 步，在留出的 support-code 任务上达到 **19/24（79.17%）**，同一提示禁用适配器时仍为 **0/24**。两种模式严格 JSON 都是 24/24；剩余 5 个错误全部属于 `other` 类别。适配器文件不进入 Git；见[评测](docs/EVALUATION.md)。
 - **真实推理：** 在 CPU 上使用 `Qwen2.5-0.5B-Instruct` Q4_K_M 与 `llama.cpp b13368` 验证。一次路由后的工单分类调用 6.2 秒返回了通过结构校验的 JSON，服务端报告 126 tokens。
-- **真实训练边界：** 工具可准备数据集、生成并执行训练计划、锁定适配器，并调用已锁定的 LoRA 别名。维护者环境的 `llama.cpp` 发布包不含 `llama-finetune-lora`，因此**本机没有执行真实梯度训练**；训练命令执行路径用确定性测试训练器验证。见[训练说明](docs/TRAINING.md)。
-- **评测范围：** 12 个合成任务、一个 0.5B 模型、一个运行时、一次运行。结果是描述性冒烟证据，不是普遍优越性声明。
+- **训练接口：** `smf_train` 生成计划并异步执行配置的单文件适配器训练器，成功后锁定产物。可选的 llama.cpp 训练器二进制不随包分发，该路径由确定性子进程训练器测试。独立的 [PEFT 配方](training/support-code-lora/README.md) 执行真实梯度训练并保存多文件适配器目录，目前不由 `smf_train` 调用。见[训练说明](docs/TRAINING.md)。
+- **评测范围：** 原有提示专家冒烟评测含 12 个合成任务、一次运行；support-code PEFT 实验含 64 条训练 / 24 条留出合成消息，训练与评测模板不重叠，一个底座模型、一个随机种子、两个连续训练阶段。结果是描述性证据，不是普遍优越性声明。
 
-## 与 dsh-superop 分开
+## 使用面与独立性
 
-这是一个**新的独立仓库和工具**，不修改、不依赖 `dsh-superop`、DeepSeek Harness 或任何智能体框架。`dsh-superop` 继续承担确定性推理/审计工具面；本项目负责本地小模型生命周期：专家描述、路由、训练配方、适配器锁、评测和 MCP 接入。
+这是一个**独立仓库和工具**。核心 CLI、路由器、训练器集成与 MCP 服务只使用 Node.js 内置模块，不导入或修改 `dsh-superop`。DSH Host bundle 是可选接口，复用同一批本地模块；只有使用插件时才需要 DSH。`dsh-superop` 继续承担独立的确定性推理/审计工具面；本项目负责本地小模型生命周期：专家描述、路由、训练配方、适配器锁、评测和智能体接入。
 
 ## 安装与第一次调用
 
@@ -35,6 +37,14 @@ cd small-model-foundry
 node --test
 node bin/smf.mjs validate --root examples
 ```
+
+### 作为 DSH 插件使用
+
+需要 DeepSeek Harness `^0.4.0-rc.1`。克隆仓库后，在 DSH 打开 **Plugins**，把克隆出的包目录添加为本地插件/bundle，启用对应行，再开始新会话或重新加载 profile，确认 `smf_experts`、`smf_route`、`smf_train`、`smf_call` 出现在工具目录。包内包含 Host patch、中英文本地化元数据、详情文档和图标，没有安装脚本或 npm 依赖。
+
+默认工作区 `examples/` 的三个专家只使用提示。要使用 `smf_train`，请覆盖 `tool-small-model-foundry` 行的 `config.workspace`，指向带有可训练 LoRA 专家的工作区；具体写法与训练边界见 [DSH 详情](docs/DETAIL.zh-CN.md)。真实 support-code PEFT 实验有独立 Python 入口，见[训练适配器](#训练适配器)。
+
+### CLI 首次调用
 
 启动一个小模型服务。已验证配置使用 [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)：
 
@@ -117,6 +127,10 @@ node bin/smf.mjs train sentiment-lora --root examples/lora-workspace \
 
 默认计划面向 llama.cpp 的可选训练示例 `llama-finetune-lora`；专家也可以用 `training.command` 与 `{baseModel}`、`{trainFile}`、`{output}` 等占位符指定任意训练器。未知占位符在启动前报错。训练器不是随本项目分发的软件。
 
+### 随包的真实 PEFT 实验
+
+[`training/support-code-lora/`](training/support-code-lora/README.md) 包含确定性合成数据集、真实 PyTorch/PEFT 训练脚本，以及“仅提示 vs 适配器”的留出评测。它在 CPU 上为 `Qwen2.5-0.5B-Instruct` 训练 LoRA 适配器；仓库不提交权重文件。脚本记录数据集/任务/底座哈希、包版本、超参数、优化步数、损失、适配器文件哈希和逐例输出。24 步初始探针为 0/24；从同一适配器以更高学习率、更小批量继续 96 个优化步后达到 19/24，仅提示基线为 0/24。两个阶段的脱敏结果见[评测](docs/EVALUATION.md)与 [`benchmarks/support-code-peft-qwen2.5-0.5b.json`](benchmarks/support-code-peft-qwen2.5-0.5b.json)。该实验直接运行 Python 脚本，与 `smf_train` 分开。
+
 单独训练的适配器用 `smf adapter lock <id>` 锁定，再生成 Ollama Modelfile：
 
 ```sh
@@ -155,20 +169,21 @@ node bin/smf.mjs eval examples/cases.json --root examples \
 
 | 路径 | 内容 |
 |---|---|
-| `bin/smf.mjs`、`src/` | CLI、路由器、运行时、结构校验、数据/训练、评测、MCP、隐私 |
+| `bin/smf.mjs`、`src/` | CLI、路由器、运行时、结构校验、数据/训练、评测、MCP、隐私、DSH Host 工具 |
 | `examples/` | 三个共享底座的提示专家、12 个评测案例、LoRA 训练模板 |
-| `test/` | 52 项零依赖测试，含对抗性路由与失败路径 |
-| `docs/` | 设计、结构、训练与证据边界、评测、验证 |
-| `benchmarks/` | 真实 0.5B 模型在合成任务上的冒烟评测记录 |
+| `training/support-code-lora/` | 确定性合成数据集、真实 PyTorch/PEFT LoRA 训练器与评测脚本 |
+| `test/` | 60 项零依赖测试，含插件契约、取消、对抗性路由与失败路径 |
+| `docs/` | 设计、结构、DSH 插件详情、训练与证据边界、评测、验证 |
+| `benchmarks/` | 真实推理与真实 PEFT 训练/评测证据 |
 | `.github/workflows/test.yml` | Linux、Windows、macOS 上 Node 20/22 测试 |
 
 ## 边界
 
 - 每个工作区一个端点、一个底座模型。多个 LoRA 别名能否同时驻留由模型服务决定，本项目不管理常驻内存。
 - 路由条件是显式标签/关键词，不是语义理解。含糊请求必须由调用方标注或被拒绝。
-- 训练依赖外部训练器。产出了训练计划不等于适配器提升了效果，必须以四模式评测检查。
+- 训练依赖外部训练器或随包 Python PEFT 配方。产出了训练计划不等于适配器提升了效果，必须以留出的 prompt/target 对照评测检查。
 - 评测是一个小型合成冒烟实验，不代表通用模型质量、净成本或相对其他路由器的优越性。
-- 本仓库不含任何真实训练权重或适配器。发布训练好的适配器是另一道独立闸门：核验底座与数据许可证、保留干净数据来源、给出适配器哈希与留出评测，并对实际训练文件做隐私审查。LoRA 文件不会因为扫描文件名就变成“隐私安全”，权重也不应提交进 Git。详见[训练说明](docs/TRAINING.md#publishing-trained-weights-and-adapters)。
+- 本包与 Git 树不含任何真实训练权重或适配器。已记录的 PEFT 适配器保留在 Git 忽略的本地工作区，并以 SHA-256 标识。发布训练好的适配器是另一道独立闸门：核验底座与数据许可证、保留干净数据来源、给出适配器哈希与留出评测，并对实际训练文件做隐私审查。LoRA 文件不会因为扫描文件名就变成“隐私安全”，权重也不应提交进 Git。详见[训练说明](docs/TRAINING.md#publishing-trained-weights-and-adapters)。
 - 本次直接测试环境是 Windows 上的 Node 26.15.0；CI 矩阵覆盖 Linux、Windows、macOS 与 Node 20/22。测试使用 `import.meta.dirname`，要求 Node 20.11 或更新版本。
 
 ## 许可证

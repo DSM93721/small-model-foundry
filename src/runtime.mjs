@@ -84,25 +84,27 @@ function redact(text, secret) {
   return out.slice(0, 500);
 }
 
-async function postCompletion({ ws, body, fetchImpl = globalThis.fetch, env = process.env, endpoint, timeoutMs }) {
+async function postCompletion({ ws, body, fetchImpl = globalThis.fetch, env = process.env, endpoint, timeoutMs, signal }) {
   if (typeof fetchImpl !== 'function') fail('FETCH_UNAVAILABLE', 'This Node.js runtime has no fetch implementation');
   const apiKey = ws.config.base.apiKeyEnv ? env[ws.config.base.apiKeyEnv] : undefined;
   const headers = {
     'content-type': 'application/json',
-    'user-agent': 'small-model-foundry/0.1.0',
+    'user-agent': 'small-model-foundry/0.2.0',
     ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
   };
   const url = endpointUrl(endpoint || ws.config.base.endpoint);
   const limit = timeoutMs ?? ws.config.base.requestTimeoutMs;
   let response;
+  const requestSignal = signal ? AbortSignal.any([AbortSignal.timeout(limit), signal]) : AbortSignal.timeout(limit);
   try {
     response = await fetchImpl(url, {
       method: 'POST',
       headers,
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(limit),
+      signal: requestSignal,
     });
   } catch (error) {
+    if (signal?.aborted) fail('ABORTED', 'Local model request was aborted', { endpoint: url });
     if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
       fail('MODEL_TIMEOUT', `Local model request exceeded ${limit} ms`, { endpoint: url, timeoutMs: limit });
     }
@@ -161,6 +163,7 @@ export async function callExpert({
   fetchImpl = globalThis.fetch,
   promptOnly = false,
   timeoutMs,
+  signal,
 }) {
   const adapter = promptOnly ? { adapterApplied: false, servedModel: ws.config.base.model } : verifyAdapterLock(ws, expert);
   if (expert.adapter.kind === 'prompt' && expert.adapter.servedModel && !promptOnly) {
@@ -180,7 +183,7 @@ export async function callExpert({
     ...(expert.response.format === 'json' ? { response_format: { type: 'json_object' } } : {}),
   };
   const started = performance.now();
-  const result = await postCompletion({ ws, body, fetchImpl, env, endpoint, timeoutMs });
+  const result = await postCompletion({ ws, body, fetchImpl, env, endpoint, timeoutMs, signal });
   const parsed = parseAndValidate(expert, result.content);
   return {
     schema: 'smf.call-result.v1',
@@ -206,6 +209,7 @@ export async function callBase({
   env = process.env,
   fetchImpl = globalThis.fetch,
   timeoutMs,
+  signal,
   system = BASE_SYSTEM,
 }) {
   const body = {
@@ -222,7 +226,7 @@ export async function callBase({
     cache_prompt: false,
   };
   const started = performance.now();
-  const result = await postCompletion({ ws, body, fetchImpl, env, endpoint, timeoutMs });
+  const result = await postCompletion({ ws, body, fetchImpl, env, endpoint, timeoutMs, signal });
   return {
     schema: 'smf.call-result.v1',
     kind: 'base',

@@ -1,0 +1,24 @@
+{"id":"eval-billing-01-1","group":"eval-billing-1","input":"Please send a corrected invoice for the Pro plan; the tax line is wrong.","output":{"category":"billing","code":"17"}}
+{"id":"eval-billing-01-2","group":"eval-billing-1","input":"Please send a corrected invoice for our Team subscription; the tax line is wrong.","output":{"category":"billing","code":"17"}}
+{"id":"eval-billing-01-3","group":"eval-billing-1","input":"Please send a corrected invoice for the annual license; the tax line is wrong.","output":{"category":"billing","code":"17"}}
+{"id":"eval-billing-02-1","group":"eval-billing-2","input":"Cancel the upcoming renewal for the Pro plan and confirm the final $99 charge to my bank transfer.","output":{"category":"billing","code":"17"}}
+{"id":"eval-billing-02-2","group":"eval-billing-2","input":"Cancel the upcoming renewal for our Team subscription and confirm the final $149 charge to my card.","output":{"category":"billing","code":"17"}}
+{"id":"eval-billing-02-3","group":"eval-billing-2","input":"Cancel the upcoming renewal for the annual license and confirm the final $240 charge to my invoice.","output":{"category":"billing","code":"17"}}
+{"id":"eval-technical-01-1","group":"eval-technical-1","input":"Clicking save in reports returns a blank error and loses my changes on the iPhone.","output":{"category":"technical","code":"29"}}
+{"id":"eval-technical-01-2","group":"eval-technical-1","input":"Clicking save in dashboard returns a blank error and loses my changes on the Android phone.","output":{"category":"technical","code":"29"}}
+{"id":"eval-technical-01-3","group":"eval-technical-1","input":"Clicking save in invoice export returns a blank error and loses my changes on the work laptop.","output":{"category":"technical","code":"29"}}
+{"id":"eval-technical-02-1","group":"eval-technical-2","input":"The desktop app client cannot load dashboard; the spinner runs forever.","output":{"category":"technical","code":"29"}}
+{"id":"eval-technical-02-2","group":"eval-technical-2","input":"The iPhone client cannot load invoice export; the spinner runs forever.","output":{"category":"technical","code":"29"}}
+{"id":"eval-technical-02-3","group":"eval-technical-2","input":"The Android phone client cannot load contacts; the spinner runs forever.","output":{"category":"technical","code":"29"}}
+{"id":"eval-account-01-1","group":"eval-account-1","input":"Our new teammate cannot accept the workspace invitation for the work account.","output":{"category":"account","code":"43"}}
+{"id":"eval-account-01-2","group":"eval-account-1","input":"Our new teammate cannot accept the workspace invitation for the email login.","output":{"category":"account","code":"43"}}
+{"id":"eval-account-01-3","group":"eval-account-1","input":"Our new teammate cannot accept the workspace invitation for the admin profile.","output":{"category":"account","code":"43"}}
+{"id":"eval-account-02-1","group":"eval-account-2","input":"I lost access to the email for my email login; how do I regain access?","output":{"category":"account","code":"43"}}
+{"id":"eval-account-02-2","group":"eval-account-2","input":"I lost access to the authenticator app for my admin profile; how do I regain access?","output":{"category":"account","code":"43"}}
+{"id":"eval-account-02-3","group":"eval-account-2","input":"I lost access to the SMS for my SSO account; how do I regain access?","output":{"category":"account","code":"43"}}
+{"id":"eval-other-01-1","group":"eval-other-1","input":"Is there a webhook event when the reports status changes for our design team?","output":{"category":"other","code":"58"}}
+{"id":"eval-other-01-2","group":"eval-other-1","input":"Is there a webhook event when the contacts status changes for our operations team?","output":{"category":"other","code":"58"}}
+{"id":"eval-other-01-3","group":"eval-other-1","input":"Is there a webhook event when the billing status changes for our finance team?","output":{"category":"other","code":"58"}}
+{"id":"eval-other-02-1","group":"eval-other-2","input":"Could you share your security questionnaire for our sales vendor review?","output":{"category":"other","code":"58"}}
+{"id":"eval-other-02-2","group":"eval-other-2","input":"Could you share your security questionnaire for our design vendor review?","output":{"category":"other","code":"58"}}
+{"id":"eval-other-02-3","group":"eval-other-2","input":"Could you share your security questionnaire for our operations vendor review?","output":{"category":"other","code":"58"}}

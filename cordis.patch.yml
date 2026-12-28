@@ -1,0 +1,6 @@
+# Small Model Foundry as an always-present DSH Host tool surface.
+# The default workspace is <package>/examples; override with config.workspace.
+- insert:
+    - id: tool-small-model-foundry
+      name: './src/dsh-plugin.mjs'
+      config: {}

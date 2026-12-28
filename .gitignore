@@ -6,3 +6,5 @@ node_modules/
 *.log
 *.tmp
 coverage/
+__pycache__/
+*.pyc

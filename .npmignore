@@ -1,0 +1,5 @@
+**/.smf/
+**/__pycache__/
+*.pyc
+*.log
+*.tmp

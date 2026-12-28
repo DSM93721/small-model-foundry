@@ -1,0 +1,64 @@
+{"id":"train-billing-01-1","group":"train-billing-1","input":"I was billed twice for the Pro plan and need a refund.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-01-2","group":"train-billing-1","input":"I was billed twice for our Team subscription and need a refund.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-01-3","group":"train-billing-1","input":"I was billed twice for the annual license and need a refund.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-01-4","group":"train-billing-1","input":"I was billed twice for the support retainer and need a refund.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-02-1","group":"train-billing-2","input":"Why did the Pro plan renew at $99? Please correct the charge on my bank transfer.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-02-2","group":"train-billing-2","input":"Why did our Team subscription renew at $149? Please correct the charge on my card.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-02-3","group":"train-billing-2","input":"Why did the annual license renew at $240? Please correct the charge on my invoice.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-02-4","group":"train-billing-2","input":"Why did the support retainer renew at $29? Please correct the charge on my bank transfer.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-03-1","group":"train-billing-3","input":"My payment for the Pro plan failed, but your system still marked it paid.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-03-2","group":"train-billing-3","input":"My payment for our Team subscription failed, but your system still marked it paid.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-03-3","group":"train-billing-3","input":"My payment for the annual license failed, but your system still marked it paid.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-03-4","group":"train-billing-3","input":"My payment for the support retainer failed, but your system still marked it paid.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-04-1","group":"train-billing-4","input":"There is an unknown charge of $29 on my invoice statement from your service.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-04-2","group":"train-billing-4","input":"There is an unknown charge of $99 on my bank transfer statement from your service.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-04-3","group":"train-billing-4","input":"There is an unknown charge of $149 on my card statement from your service.","output":{"category":"billing","code":"17"}}
+{"id":"train-billing-04-4","group":"train-billing-4","input":"There is an unknown charge of $240 on my invoice statement from your service.","output":{"category":"billing","code":"17"}}
+{"id":"train-technical-01-1","group":"train-technical-1","input":"The reports page crashes every time I open it on the iPhone.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-01-2","group":"train-technical-1","input":"The dashboard page crashes every time I open it on the Android phone.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-01-3","group":"train-technical-1","input":"The invoice export page crashes every time I open it on the work laptop.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-01-4","group":"train-technical-1","input":"The contacts page crashes every time I open it on the desktop app.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-02-1","group":"train-technical-2","input":"Exporting the reports report fails with an error after a few seconds.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-02-2","group":"train-technical-2","input":"Exporting the dashboard report fails with an error after a few seconds.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-02-3","group":"train-technical-2","input":"Exporting the invoice export report fails with an error after a few seconds.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-02-4","group":"train-technical-2","input":"Exporting the contacts report fails with an error after a few seconds.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-03-1","group":"train-technical-3","input":"Since this morning, the reports sync has stopped updating on the iPhone.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-03-2","group":"train-technical-3","input":"Since this morning, the dashboard sync has stopped updating on the Android phone.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-03-3","group":"train-technical-3","input":"Since this morning, the invoice export sync has stopped updating on the work laptop.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-03-4","group":"train-technical-3","input":"Since this morning, the contacts sync has stopped updating on the desktop app.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-04-1","group":"train-technical-4","input":"The app freezes when I attach a CSV to the reports record.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-04-2","group":"train-technical-4","input":"The app freezes when I attach a CSV to the dashboard record.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-04-3","group":"train-technical-4","input":"The app freezes when I attach a CSV to the invoice export record.","output":{"category":"technical","code":"29"}}
+{"id":"train-technical-04-4","group":"train-technical-4","input":"The app freezes when I attach a CSV to the contacts record.","output":{"category":"technical","code":"29"}}
+{"id":"train-account-01-1","group":"train-account-1","input":"I am locked out after resetting my work account and the code never arrives by authenticator app.","output":{"category":"account","code":"43"}}
+{"id":"train-account-01-2","group":"train-account-1","input":"I am locked out after resetting my email login and the code never arrives by SMS.","output":{"category":"account","code":"43"}}
+{"id":"train-account-01-3","group":"train-account-1","input":"I am locked out after resetting my admin profile and the code never arrives by recovery phone.","output":{"category":"account","code":"43"}}
+{"id":"train-account-01-4","group":"train-account-1","input":"I am locked out after resetting my SSO account and the code never arrives by email.","output":{"category":"account","code":"43"}}
+{"id":"train-account-02-1","group":"train-account-2","input":"Please remove a former contractor from our workspace; they no longer need access.","output":{"category":"account","code":"43"}}
+{"id":"train-account-02-2","group":"train-account-2","input":"Please remove our old office manager from our workspace; they no longer need access.","output":{"category":"account","code":"43"}}
+{"id":"train-account-02-3","group":"train-account-2","input":"Please remove a departing employee from our workspace; they no longer need access.","output":{"category":"account","code":"43"}}
+{"id":"train-account-02-4","group":"train-account-2","input":"Please remove a temporary reviewer from our workspace; they no longer need access.","output":{"category":"account","code":"43"}}
+{"id":"train-account-03-1","group":"train-account-3","input":"How can I turn on two-factor authentication for my work account?","output":{"category":"account","code":"43"}}
+{"id":"train-account-03-2","group":"train-account-3","input":"How can I turn on two-factor authentication for my email login?","output":{"category":"account","code":"43"}}
+{"id":"train-account-03-3","group":"train-account-3","input":"How can I turn on two-factor authentication for my admin profile?","output":{"category":"account","code":"43"}}
+{"id":"train-account-03-4","group":"train-account-3","input":"How can I turn on two-factor authentication for my SSO account?","output":{"category":"account","code":"43"}}
+{"id":"train-account-04-1","group":"train-account-4","input":"I need to change the contact details on my work account before the migration.","output":{"category":"account","code":"43"}}
+{"id":"train-account-04-2","group":"train-account-4","input":"I need to change the contact details on my email login before the migration.","output":{"category":"account","code":"43"}}
+{"id":"train-account-04-3","group":"train-account-4","input":"I need to change the contact details on my admin profile before the migration.","output":{"category":"account","code":"43"}}
+{"id":"train-account-04-4","group":"train-account-4","input":"I need to change the contact details on my SSO account before the migration.","output":{"category":"account","code":"43"}}
+{"id":"train-other-01-1","group":"train-other-1","input":"Do you have a guide for connecting Slack to your API?","output":{"category":"other","code":"58"}}
+{"id":"train-other-01-2","group":"train-other-1","input":"Do you have a guide for connecting Excel to your API?","output":{"category":"other","code":"58"}}
+{"id":"train-other-01-3","group":"train-other-1","input":"Do you have a guide for connecting GitHub to your API?","output":{"category":"other","code":"58"}}
+{"id":"train-other-01-4","group":"train-other-1","input":"Do you have a guide for connecting Zapier to your API?","output":{"category":"other","code":"58"}}
+{"id":"train-other-02-1","group":"train-other-2","input":"Please add a dark mode option to the reports dashboard.","output":{"category":"other","code":"58"}}
+{"id":"train-other-02-2","group":"train-other-2","input":"Please add a dark mode option to the contacts dashboard.","output":{"category":"other","code":"58"}}
+{"id":"train-other-02-3","group":"train-other-2","input":"Please add a dark mode option to the billing dashboard.","output":{"category":"other","code":"58"}}
+{"id":"train-other-02-4","group":"train-other-2","input":"Please add a dark mode option to the dashboard dashboard.","output":{"category":"other","code":"58"}}
+{"id":"train-other-03-1","group":"train-other-3","input":"Can we schedule a training session for our sales team next week?","output":{"category":"other","code":"58"}}
+{"id":"train-other-03-2","group":"train-other-3","input":"Can we schedule a training session for our design team next week?","output":{"category":"other","code":"58"}}
+{"id":"train-other-03-3","group":"train-other-3","input":"Can we schedule a training session for our operations team next week?","output":{"category":"other","code":"58"}}
+{"id":"train-other-03-4","group":"train-other-3","input":"Can we schedule a training session for our finance team next week?","output":{"category":"other","code":"58"}}
+{"id":"train-other-04-1","group":"train-other-4","input":"We would like to discuss a partnership for next quarter's summit.","output":{"category":"other","code":"58"}}
+{"id":"train-other-04-2","group":"train-other-4","input":"We would like to discuss a partnership for the spring meetup.","output":{"category":"other","code":"58"}}
+{"id":"train-other-04-3","group":"train-other-4","input":"We would like to discuss a partnership for our partner day.","output":{"category":"other","code":"58"}}
+{"id":"train-other-04-4","group":"train-other-4","input":"We would like to discuss a partnership for a customer webinar.","output":{"category":"other","code":"58"}}

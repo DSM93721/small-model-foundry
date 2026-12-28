@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use Small Model Foundry in research or tooling, please cite this software entry."
 title: "Small Model Foundry"
 type: software
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/DSM93721/small-model-foundry"
-abstract: "One shared local base model, lightweight prompt or LoRA experts, deterministic routing, adapter training preparation, evaluation, and MCP access."
+abstract: "One shared local base model, lightweight prompt or LoRA experts, deterministic routing, a DSH plugin, a reproducible PEFT LoRA training recipe, held-out evaluation, and MCP access."
 authors:
   - name: "DSM93721"

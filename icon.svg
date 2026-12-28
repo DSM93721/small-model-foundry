@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Small Model Foundry">
+  <title>Small Model Foundry</title>
+  <rect width="64" height="64" rx="14" fill="#102433"/>
+  <path d="M32 9 50 27 32 45 14 27Z" fill="none" stroke="#69d2c3" stroke-width="3"/>
+  <circle cx="32" cy="27" r="5" fill="#f4b860"/>
+  <circle cx="15" cy="49" r="4" fill="#d7e3e8"/>
+  <circle cx="32" cy="56" r="4" fill="#d7e3e8"/>
+  <circle cx="49" cy="49" r="4" fill="#d7e3e8"/>
+  <path d="M29 31 17 46M32 32v20M35 31l12 15" fill="none" stroke="#69d2c3" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

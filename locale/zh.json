@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "小模型工坊",
+    "description": "在 DSH 内把专项任务交给本地小模型专家，由确定性路由选择专家，并可准备真实 LoRA 训练。",
+    "detail": "docs/DETAIL.zh-CN.md"
+  }
+}

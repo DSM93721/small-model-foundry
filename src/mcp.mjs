@@ -5,7 +5,7 @@ import { publicRoute, routeRequest } from './router.mjs';
 import { appendTrace } from './trace.mjs';
 import { loadWorkspace } from './workspace.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const TOOL_SCHEMA = {
   type: 'object',
   properties: {

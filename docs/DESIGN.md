@@ -4,7 +4,7 @@ Small Model Foundry is a local control plane for **one base model and several na
 
 ## Separation from other tools
 
-This repository is standalone. It does not import, patch, install, or require `dsh-superop`, DeepSeek Harness, or an agent framework. Its command-line interface is the primary surface; an optional MCP stdio server exposes two tools to any MCP-capable agent. The only runtime requirements are Node.js 20+ and an OpenAI-compatible local inference endpoint.
+The core toolkit is standalone. It does not import, patch, install, or require `dsh-superop`, DeepSeek Harness, or an agent framework for CLI or MCP use. Its command-line interface is the primary surface; an optional MCP stdio server exposes two tools to any MCP-capable agent. A separate opt-in Host bundle registers four tools in DeepSeek Harness while reusing the same router and workspaces. The core runtime requirements are Node.js 20+ and an OpenAI-compatible local inference endpoint.
 
 ## Components
 

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Small Model Foundry",
+    "description": "Let DSH delegate narrow tasks to local small-model experts selected by a deterministic router, and prepare real LoRA training runs.",
+    "detail": "docs/DETAIL.md"
+  }
+}

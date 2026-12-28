@@ -1,0 +1,44 @@
+{
+  "schema": "smf.support-code-dataset.v1",
+  "generatedBy": "generate_dataset.mjs",
+  "synthetic": true,
+  "realCustomerData": false,
+  "taskSha256": "578dd1b70d8edd64f1ba255361d4b55d358f7a9d371893e3d2ae819fc32c6f89",
+  "counts": {
+    "train": 64,
+    "eval": 24
+  },
+  "splitPolicy": "train and eval use disjoint message templates; every category is balanced",
+  "labelBalance": {
+    "billing": {
+      "train": 16,
+      "eval": 6
+    },
+    "technical": {
+      "train": 16,
+      "eval": 6
+    },
+    "account": {
+      "train": 16,
+      "eval": 6
+    },
+    "other": {
+      "train": 16,
+      "eval": 6
+    }
+  },
+  "files": [
+    {
+      "name": "train.jsonl",
+      "records": 64,
+      "bytes": 11476,
+      "sha256": "9334dda887fd5250199b26984eac20c5b9da49b02b337f4b6b5f12a60a73fe69"
+    },
+    {
+      "name": "eval.jsonl",
+      "records": 24,
+      "bytes": 4488,
+      "sha256": "84236c0e7d0e386b33e3012fcf7a401397dc387237873183f35ec3d9810ffa53"
+    }
+  ]
+}

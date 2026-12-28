@@ -4,26 +4,28 @@
 
 [中文说明](README.zh-CN.md) · [Design](docs/DESIGN.md) · [Schemas and CLI](docs/SCHEMAS.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [Verification](docs/VERIFICATION.md)
 
-Small Model Foundry (`smf`) is a dependency-free Node.js toolkit for agents that need to **train and call specialized local small models without multiplying base models or surrendering routing to another model**. It separates four concerns:
+Small Model Foundry (`smf`) is a dependency-free Node.js toolkit for agents that need to **train and call specialized local small models without multiplying base models or surrendering routing to another model**. It ships a CLI, an optional MCP stdio server, and an installable DeepSeek Harness (DSH) Host bundle. It separates four concerns:
 
 1. **Shared base** — one OpenAI-compatible endpoint and one base weight set.
 2. **Lightweight experts** — prompt adapters or LoRA adapters with explicit schemas and decoding limits.
 3. **Deterministic routing** — explicit id, matching rules, unique priority, configured fallback; ties are errors, never silent guesses.
 4. **Operating evidence** — seed-stable dataset splits, inspectable trainer argv, adapter SHA-256 locks, typed failures, hashed traces, and a four-mode evaluation harness.
 
-It ships a CLI and an optional MCP stdio server (`smf_route`, `smf_call`), so a large model can operate the local small-model stack through structured tool calls.
+The CLI and MCP server (`smf_route`, `smf_call`) work without an agent framework. The optional DSH bundle registers `smf_experts`, `smf_route`, `smf_call`, and `smf_train` in the DSH tool catalog.
 
 ## Status
 
-- **Version:** 0.1.0, MIT licensed, no npm runtime dependencies.
-- **Tests:** 52 Node tests pass with `node --test`.
+- **Version:** 0.2.0, MIT licensed, no npm runtime dependencies.
+- **Tests:** 60 Node tests pass with `node --test`, including DSH bundle registration, HTTP/trainer cancellation, dataset duplicate-input rejection, and async trainer execution.
+- **DSH plugin:** installable Host bundle verified active in a DSH 0.4.0-rc.1 desktop profile. All four tools were visible in the live tool catalog; `smf_experts` and `smf_route` were exercised live. The default workspace is prompt-only, and `smf_train` is for a workspace that declares a trainable LoRA expert; see [DSH details](docs/DETAIL.md).
+- **Real local training:** Qwen2.5-0.5B-Instruct CPU FP32 with LoRA on the last transformer layer (183,296 trainable parameters, 0.0371% of 494,216,064). The initial 24-step run scored 0/24 exact matches; a 96-step higher-learning-rate continuation from that adapter reached **19/24 (79.17%)** on the held-out support-code task versus **0/24** for the same prompt with the adapter disabled. Both emitted strict JSON on 24/24. The 5 remaining misses are all in the `other` category. Adapter files stay outside Git; see [Evaluation](docs/EVALUATION.md).
 - **Real local inference:** verified with `Qwen2.5-0.5B-Instruct` Q4_K_M and `llama.cpp b13368` on CPU. A routed ticket-triage call returned valid schema-checked JSON in 6.2 s with 126 reported tokens.
-- **Real training boundary:** the toolkit prepares datasets, plans and executes a configured trainer, locks the resulting adapter, and calls a locked LoRA alias. The maintainer's runtime archive did not include `llama-finetune-lora`, so gradient training on this host was **not** executed; trainer invocation was verified with a deterministic test trainer. See [Training](docs/TRAINING.md).
-- **Scope of the evaluation:** 12 synthetic tasks, one 0.5B model, one runtime, one run. Results are descriptive smoke evidence, not a claim of general superiority.
+- **Training surfaces:** `smf_train` plans and asynchronously executes a configured single-file adapter trainer, then locks the result. The optional llama.cpp trainer binary is not bundled, so that path is tested with a deterministic subprocess trainer. The separate [PEFT recipe](training/support-code-lora/README.md) performs real gradient training and saves a multi-file adapter directory; it is not invoked by `smf_train`. See [Training](docs/TRAINING.md).
+- **Scope of the evaluations:** the original prompt-expert smoke test has 12 synthetic tasks and one run; the support-code PEFT experiment has 64 train / 24 held-out synthetic messages from disjoint templates, one base model, one seed, and two sequential training stages. Results are descriptive evidence, not a claim of general superiority.
 
-## Not a change to dsh-superop
+## Surfaces and independence
 
-This is a **new, separate repository and tool**. It does not modify or depend on `dsh-superop`, DeepSeek Harness, or any agent framework. `dsh-superop` remains a deterministic reasoning/audit tool surface; this project owns the local small-model lifecycle: expert descriptors, routing, training recipes, adapter locks, evaluation, and MCP access.
+This is a **separate repository and tool**. Its core CLI, router, trainer integration, and MCP server use only Node.js built-ins and do not import or patch `dsh-superop`. The DSH Host bundle is optional and imports the same local modules; DSH is required only when that plugin surface is used. `dsh-superop` remains a separate deterministic reasoning/audit tool surface; this project owns the local small-model lifecycle: expert descriptors, routing, training recipes, adapter locks, evaluation, and agent access.
 
 ## Install and first call
 
@@ -35,6 +37,14 @@ cd small-model-foundry
 node --test
 node bin/smf.mjs validate --root examples
 ```
+
+### As a DSH plugin
+
+Requires DeepSeek Harness `^0.4.0-rc.1`. Clone the repository, then open **Plugins** in DSH and add the cloned package directory as a local plugin/bundle. Enable the row and start a new session (or reload the profile) so `smf_experts`, `smf_route`, `smf_train`, and `smf_call` appear in the tool catalog. The package ships the Host patch, localized metadata, detail documents, and icon; it has no install scripts or npm dependencies.
+
+The default workspace is `examples/`, whose three experts are prompt-only. Override `config.workspace` on the `tool-small-model-foundry` row to point at a workspace with a trainable LoRA expert. See [DSH details](docs/DETAIL.md) for the override and training boundary. The real support-code PEFT experiment has its own Python entry point described under [Training](#training-an-adapter).
+
+### CLI first call
 
 Start a local server with a small model. The verified configuration used [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF):
 
@@ -141,6 +151,10 @@ Without `--run`, `train` prints a complete argv plan and writes deterministic tr
 
 The default plan targets llama.cpp's optional `llama-finetune-lora` example. An expert can instead declare any custom trainer with `training.command` and placeholders such as `{baseModel}`, `{trainFile}`, and `{output}`. Unknown placeholders fail before launch.
 
+### Included real PEFT experiment
+
+[`training/support-code-lora/`](training/support-code-lora/README.md) contains a deterministic synthetic dataset, a real PyTorch/PEFT training script, and held-out prompt-vs-adapter evaluation. It trains a LoRA adapter on `Qwen2.5-0.5B-Instruct` on CPU; no weight file is committed. The script records dataset/task/base hashes, package versions, hyperparameters, optimizer steps, loss, adapter file hashes, and per-case outputs. A 24-step probe scored 0/24; continuing that exact adapter for 96 more optimizer steps at a higher learning rate and smaller batch reached 19/24 versus 0/24 prompt-only. Sanitized results for both stages are in [Evaluation](docs/EVALUATION.md) and [`benchmarks/support-code-peft-qwen2.5-0.5b.json`](benchmarks/support-code-peft-qwen2.5-0.5b.json). This experiment runs the Python script directly and is separate from `smf_train`.
+
 Lock a separately trained adapter with `smf adapter lock <id>`, then generate an Ollama blueprint:
 
 ```sh
@@ -179,20 +193,21 @@ The workspace and trainer command are trusted local configuration; model output 
 
 | Path | Contents |
 |---|---|
-| `bin/smf.mjs`, `src/` | CLI, router, runtime, schema validation, dataset/training, evaluation, MCP, privacy |
+| `bin/smf.mjs`, `src/` | CLI, router, runtime, schema validation, dataset/training, evaluation, MCP, privacy, and DSH Host tools |
 | `examples/` | Three prompt experts sharing one base, 12 evaluation cases, and a LoRA training workspace template |
-| `test/` | 52 dependency-free tests, including adversarial routing and failure-path coverage |
-| `docs/` | Design, schemas, training/evidence boundary, evaluation, verification |
-| `benchmarks/` | Recorded real-model smoke evaluation from a synthetic task set |
+| `training/support-code-lora/` | Deterministic synthetic dataset, real PyTorch/PEFT LoRA trainer, and evaluation script |
+| `test/` | 60 dependency-free tests, including plugin contract, cancellation, adversarial routing, and failure paths |
+| `docs/` | Design, schemas, DSH plugin details, training/evidence boundary, evaluation, verification |
+| `benchmarks/` | Recorded real inference and real PEFT training/evaluation evidence |
 | `.github/workflows/test.yml` | Node 20/22 tests on Linux, Windows, and macOS |
 
 ## Boundaries
 
 - One endpoint and one base model per workspace. Serving several LoRA aliases concurrently is the model server's responsibility; resident memory is not managed here.
 - Routing conditions are explicit labels/tags/keywords, not semantic understanding. Ambiguous requests must be labeled or rejected.
-- Training depends on an external trainer. A training plan is not proof that an adapter improves behavior; the four-mode evaluation is the check.
+- Training depends on an external trainer or the included Python PEFT recipe. A training plan is not proof that an adapter improves behavior; held-out prompt-vs-target evaluation is the check.
 - The recorded evaluation is a small synthetic smoke test, not a benchmark of general model quality, net cost, or superiority over other routers.
-- No trained weights or adapters are included. Publishing a trained adapter is a separate release gate: base/data license review, clean-data provenance, adapter hash, held-out results, and a privacy review of the exact training file. A LoRA file is not made privacy-safe by text-scanning its filename, and weight files should not be committed to Git. See [Training](docs/TRAINING.md#publishing-trained-weights-and-adapters).
+- No trained weights or adapters are included in the package or Git tree. The recorded PEFT adapter remained in the ignored local workspace and is identified by SHA-256. Publishing a trained adapter is a separate release gate: base/data license review, clean-data provenance, adapter hash, held-out results, and a privacy review of the exact training file. A LoRA file is not made privacy-safe by text-scanning its filename, and weight files should not be committed to Git. See [Training](docs/TRAINING.md#publishing-trained-weights-and-adapters).
 - Node 26.15.0 on Windows was directly tested here. The included CI matrix targets Linux, Windows, and macOS on Node 20 and 22; `import.meta.dirname` in tests requires Node 20.11 or newer.
 
 ## License

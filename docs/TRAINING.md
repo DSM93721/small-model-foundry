@@ -40,7 +40,7 @@ llama-finetune-lora -m <base.gguf> -f <train.txt> -ngl 0
   -c 256 -b 128 -ub 128 -lr 0.0001 --epochs 1 --seed 42 -t 4
 ```
 
-Trainer flags can differ between llama.cpp builds. Check the trainer's `--help` and override with either `--trainer` or an expert's `training.command`. The current project does **not** vendor or redistribute a trainer binary. In the maintainer's environment, the `llama.cpp b13368` Windows CPU release archive did not include `llama-finetune-lora`; therefore the repository's real-model verification covers inference, while training-plan construction and command execution are verified with a deterministic fake trainer. Run the actual trainer on the target hardware and inspect the produced adapter before serving it.
+Trainer flags can differ between llama.cpp builds. Check the trainer's `--help` and override with either `--trainer` or an expert's `training.command`. The project does **not** vendor or redistribute a trainer binary. In the maintainer's environment, the `llama.cpp b13368` Windows CPU release archive did not include `llama-finetune-lora`; the default `smf_train --run` path therefore remains verified with a deterministic subprocess trainer, not that optional binary. A separate real CPU PEFT experiment is included in [`training/support-code-lora/`](../training/support-code-lora/README.md): it performs actual backward passes, AdamW updates, adapter saving, and held-out evaluation against a prompt-only baseline. The two surfaces are intentionally separate today: `smf_train` expects one adapter file at `{output}`, while the PEFT script saves a PEFT adapter directory and its own evaluation evidence. Run the chosen trainer on the target hardware and inspect the produced adapter before serving it.
 
 ### Custom trainer
 
@@ -131,4 +131,4 @@ adapter-name/
   NOTICE.md                    # base/model/data licenses and limitations
 ```
 
-This project does not currently contain a real trained adapter. Its published model-facing evidence is prompt-expert inference only. If a later release adds an adapter, treat that as new evidence with its own lock, license review, privacy check, and held-out comparison; do not treat the presence of this section or the lock command as approval to publish weights.
+No trained weights are committed to this repository. A real PEFT LoRA adapter was trained locally for the synthetic support-code task; the adapter bytes remain in the ignored local workspace and are identified by SHA-256 in the published reproducible evidence. Its prompt-only versus adapted evaluation is in [EVALUATION.md](EVALUATION.md). Publishing an adapter artifact is still a separate gate: base/data license review, data audit, lock/digest, held-out comparison, and an explicit decision that the weight itself may be redistributed. Do not treat this section or the lock command as approval to publish weights.
