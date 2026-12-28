@@ -1,0 +1,50 @@
+{
+  "schema": "smf.expert.v1",
+  "id": "sentiment-lora",
+  "version": "1.0.0",
+  "description": "LoRA template: classify short customer feedback and give a brief rationale.",
+  "when": {
+    "intents": ["sentiment.classify"]
+  },
+  "priority": 10,
+  "adapter": {
+    "kind": "lora",
+    "file": "adapters/sentiment.gguf",
+    "servedModel": "smf-sentiment"
+  },
+  "system": "You classify short customer feedback. Return exactly one JSON object with keys label and rationale. label is positive, negative, or neutral. rationale is at most 15 words and points to the words that support the label. Do not wrap the JSON in prose.",
+  "userTemplate": "Feedback:\n{{input}}",
+  "response": {
+    "format": "json",
+    "extract": "strict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "rationale"],
+      "properties": {
+        "label": { "enum": ["positive", "negative", "neutral"] },
+        "rationale": { "type": "string", "minLength": 3, "maxLength": 160 }
+      }
+    }
+  },
+  "decode": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 21,
+    "maxTokens": 96
+  },
+  "training": {
+    "dataset": "dataset.jsonl",
+    "rank": 4,
+    "alpha": 8,
+    "modules": ["attn_q", "attn_k", "attn_v", "attn_o"],
+    "epochs": 1,
+    "learningRate": 0.0001,
+    "contextSize": 256,
+    "batchSize": 128,
+    "seed": 42,
+    "threads": 4,
+    "valRatio": 0.2,
+    "splitSeed": "sentiment-template-v1"
+  }
+}

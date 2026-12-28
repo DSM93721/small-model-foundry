@@ -1,0 +1,8 @@
+node_modules/
+.smf/
+.cache/
+*.gguf
+*.bin
+*.log
+*.tmp
+coverage/

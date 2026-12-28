@@ -1,0 +1,35 @@
+{
+  "schema": "smf.expert.v1",
+  "id": "ticket-router",
+  "version": "1.0.0",
+  "description": "Classify a support ticket into one category and urgency level.",
+  "when": {
+    "intents": ["ticket.triage"]
+  },
+  "priority": 20,
+  "adapter": {
+    "kind": "prompt"
+  },
+  "system": "You triage support tickets. Return exactly one JSON object with keys category, urgency, and summary. category is one of billing, technical, account, other. urgency is one of low, normal, high. summary is a neutral one-sentence restatement of at most 20 words. Do not wrap the JSON in prose.",
+  "userTemplate": "Ticket:\n{{input}}",
+  "response": {
+    "format": "json",
+    "extract": "strict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "urgency", "summary"],
+      "properties": {
+        "category": { "enum": ["billing", "technical", "account", "other"] },
+        "urgency": { "enum": ["low", "normal", "high"] },
+        "summary": { "type": "string", "minLength": 8, "maxLength": 160 }
+      }
+    }
+  },
+  "decode": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 11,
+    "maxTokens": 120
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "smf.expert.v1",
+  "id": "reply-draft",
+  "version": "1.0.0",
+  "description": "Draft a concise support reply and flag cases that need a human.",
+  "when": {
+    "intents": ["reply.draft"]
+  },
+  "priority": 20,
+  "adapter": {
+    "kind": "prompt"
+  },
+  "system": "You draft plain-text support replies. Return exactly one JSON object with keys subject, body, and needs_human. subject is at most 12 words. body is polite, concrete, at most 90 words, and never promises a refund, delivery date, or outcome that the input does not confirm. needs_human is true when the request involves legal action, safety, account compromise, or a payment decision beyond routine status. Do not wrap the JSON in prose.",
+  "userTemplate": "Customer message:\n{{input}}",
+  "response": {
+    "format": "json",
+    "extract": "strict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "body", "needs_human"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "needs_human": { "type": "boolean" }
+      }
+    }
+  },
+  "decode": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 13,
+    "maxTokens": 180
+  }
+}

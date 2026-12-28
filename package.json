@@ -1,0 +1,39 @@
+{
+  "name": "small-model-foundry",
+  "version": "0.1.0",
+  "description": "One local base model, many lightweight experts, and a deterministic router that agents can audit.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "bin": {
+    "smf": "./bin/smf.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "node --test",
+    "smf": "node bin/smf.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "local-llm",
+    "small-language-models",
+    "lora",
+    "peft",
+    "deterministic-routing",
+    "llm-agents",
+    "mcp"
+  ]
+}

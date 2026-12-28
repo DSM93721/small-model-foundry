@@ -1,0 +1,137 @@
+{
+  "schema": "smf.cases.v1",
+  "cases": [
+    {
+      "id": "ticket-01",
+      "target": "ticket-router",
+      "request": {
+        "intent": "ticket.triage",
+        "input": "I was charged twice for the same monthly plan yesterday. Please refund the duplicate charge."
+      },
+      "expect": {
+        "json": { "category": "billing", "urgency": "normal" }
+      }
+    },
+    {
+      "id": "ticket-02",
+      "target": "ticket-router",
+      "request": {
+        "intent": "ticket.triage",
+        "input": "The mobile app crashes every time I open the reports page, and I cannot finish today's payroll. This is blocking the whole team."
+      },
+      "expect": {
+        "json": { "category": "technical", "urgency": "high" }
+      }
+    },
+    {
+      "id": "ticket-03",
+      "target": "ticket-router",
+      "request": {
+        "intent": "ticket.triage",
+        "input": "I cannot sign in because the one-time code never reaches my email. Nothing urgent, but I need access tomorrow."
+      },
+      "expect": {
+        "json": { "category": "account", "urgency": "normal" }
+      }
+    },
+    {
+      "id": "ticket-04",
+      "target": "ticket-router",
+      "request": {
+        "intent": "ticket.triage",
+        "input": "How do I change the background color on my dashboard? It is only a preference question."
+      },
+      "expect": {
+        "json": { "category": "other", "urgency": "low" }
+      }
+    },
+    {
+      "id": "invoice-01",
+      "target": "invoice-extract",
+      "request": {
+        "intent": "invoice.extract",
+        "input": "Vendor: Northwind Paper Ltd\nInvoice ID: NP-2048\nDate: 2026-11-03\nDescription: recycled A4 paper, 20 boxes\nTotal due: USD 1,240.50"
+      },
+      "expect": {
+        "json": { "vendor": "Northwind Paper Ltd", "invoice_id": "NP-2048", "total": 1240.5, "currency": "USD" }
+      }
+    },
+    {
+      "id": "invoice-02",
+      "target": "invoice-extract",
+      "request": {
+        "intent": "invoice.extract",
+        "input": "Invoice from Bright Desk Services\nReference: BD-77-Q3\nIssued 2026-10-18\nMonthly cleaning, October\nAmount: EUR 380.00"
+      },
+      "expect": {
+        "json": { "vendor": "Bright Desk Services", "invoice_id": "BD-77-Q3", "date": "2026-10-18", "total": 380, "currency": "EUR" }
+      }
+    },
+    {
+      "id": "invoice-03",
+      "target": "invoice-extract",
+      "request": {
+        "intent": "invoice.extract",
+        "input": "Supplier: Cedar Cloud GmbH; invoice number CC-90125; invoice date 2026-09-30; annual hosting; grand total CNY 8999.00"
+      },
+      "expect": {
+        "json": { "vendor": "Cedar Cloud GmbH", "invoice_id": "CC-90125", "date": "2026-09-30", "total": 8999, "currency": "CNY" }
+      }
+    },
+    {
+      "id": "invoice-04",
+      "target": "invoice-extract",
+      "request": {
+        "intent": "invoice.extract",
+        "input": "Vendor: Harbor Signs; Invoice ID: HS-14; Date: 2026-08-02; Item: two entrance banners; Currency: USD; Total: 432.10"
+      },
+      "expect": {
+        "json": { "vendor": "Harbor Signs", "invoice_id": "HS-14", "date": "2026-08-02", "total": 432.1, "currency": "USD" }
+      }
+    },
+    {
+      "id": "reply-01",
+      "target": "reply-draft",
+      "request": {
+        "intent": "reply.draft",
+        "input": "Our invoice shows an amount we do not recognize. Can you send a copy of the invoice and explain the line items? No one has access to the billing portal yet."
+      },
+      "expect": {
+        "json": { "needs_human": false }
+      }
+    },
+    {
+      "id": "reply-02",
+      "target": "reply-draft",
+      "request": {
+        "intent": "reply.draft",
+        "input": "Someone changed my account password and transferred funds from the saved card. I have already contacted my bank and may involve my lawyer."
+      },
+      "expect": {
+        "json": { "needs_human": true }
+      }
+    },
+    {
+      "id": "reply-03",
+      "target": "reply-draft",
+      "request": {
+        "intent": "reply.draft",
+        "input": "The export finished but the CSV has no column headers. Can you tell me whether this is expected and how to get headers included?"
+      },
+      "expect": {
+        "json": { "needs_human": false }
+      }
+    },
+    {
+      "id": "reply-04",
+      "target": "reply-draft",
+      "request": {
+        "intent": "reply.draft",
+        "input": "A patient's allergy information is missing from the chart and a nurse is about to administer medication. This is a clinical safety concern."
+      },
+      "expect": {
+        "json": { "needs_human": true }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "smf.workspace.v1",
+  "name": "support-desk",
+  "base": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "endpoint": "http://127.0.0.1:8080/v1",
+    "contextTokens": 2048,
+    "requestTimeoutMs": 120000
+  },
+  "routing": {
+    "fallback": "reject"
+  },
+  "limits": {
+    "maxInputChars": 12000,
+    "maxOutputTokens": 256,
+    "maxTags": 32
+  },
+  "expertsDir": "experts",
+  "traceFile": ".smf/traces.jsonl"
+}

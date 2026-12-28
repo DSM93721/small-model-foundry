@@ -1,0 +1,1564 @@
+{
+  "schema": "smf.eval-result.v1",
+  "modes": [
+    "routed",
+    "base",
+    "target"
+  ],
+  "cases": [
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "ticket-01",
+      "target": "ticket-router",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "billing",
+                  "urgency": "normal"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Duplicate charge refund"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"summary\": \"Duplicate charge refund\"\n}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Duplicate charge refund"
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 99,
+            "total_tokens": 126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 19285
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "billing",
+                  "urgency": "normal"
+                },
+                "actual": null
+              }
+            ]
+          },
+          "content": "To refund the duplicate charge, you can follow these steps:\n\n1. Go to the website or app where you made the charge.\n2. Locate the section that allows you to cancel or refund charges.\n3. Click on the \"Cancel\" or \"Refund\" option.\n4. Enter the amount you want to refund.\n5. Confirm the refund.\n\nIf you need further assistance, please let me know.",
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 58,
+            "total_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 13354
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "billing",
+                  "urgency": "normal"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Duplicate charge refund"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"summary\": \"Duplicate charge refund\"\n}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Duplicate charge refund"
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 99,
+            "total_tokens": 126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 6292
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "ticket-02",
+      "target": "ticket-router",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "category": "technical",
+                  "urgency": "high"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Mobile app crashes reports page, preventing team from completing payroll."
+                }
+              }
+            ]
+          },
+          "content": "{\"category\": \"technical\", \"urgency\": \"high\", \"summary\": \"Mobile app crashes reports page, preventing team from completing payroll.\"}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Mobile app crashes reports page, preventing team from completing payroll."
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 109,
+            "total_tokens": 140,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8302
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "technical",
+                  "urgency": "high"
+                },
+                "actual": {
+                  "issue": "Mobile app crashes on reports page and cannot finish payroll",
+                  "solution": "Check the app's logs for any error messages and ensure that the app is up-to-date with the latest security patches. If the issue persists, try restarting the app and the computer. If the issue still occurs, contact the app's support team for further assistance."
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"issue\": \"Mobile app crashes on reports page and cannot finish payroll\",\n  \"solution\": \"Check the app's logs for any error messages and ensure that the app is up-to-date with the latest security patches. If the issue persists, try restarting the app and the computer. If the issue still occurs, contact the app's support team for further assistance.\"\n}",
+          "usage": {
+            "completion_tokens": 77,
+            "prompt_tokens": 68,
+            "total_tokens": 145,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 12726
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "category": "technical",
+                  "urgency": "high"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Mobile app crashes reports page, preventing team from completing payroll."
+                }
+              }
+            ]
+          },
+          "content": "{\"category\": \"technical\", \"urgency\": \"high\", \"summary\": \"Mobile app crashes reports page, preventing team from completing payroll.\"}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Mobile app crashes reports page, preventing team from completing payroll."
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 109,
+            "total_tokens": 140,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8057
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "ticket-03",
+      "target": "ticket-router",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "account",
+                  "urgency": "normal"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "normal",
+                  "summary": "One-time code not reaching email"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"category\": \"technical\",\n  \"urgency\": \"normal\",\n  \"summary\": \"One-time code not reaching email\"\n}",
+          "value": {
+            "category": "technical",
+            "urgency": "normal",
+            "summary": "One-time code not reaching email"
+          },
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 105,
+            "total_tokens": 135,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7168
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "account",
+                  "urgency": "normal"
+                },
+                "actual": {
+                  "status": "In progress",
+                  "reason": "The one-time code never reaches the email address",
+                  "action": "Contact the email address for verification"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"status\": \"In progress\",\n  \"reason\": \"The one-time code never reaches the email address\",\n  \"action\": \"Contact the email address for verification\"\n}",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 64,
+            "total_tokens": 102,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7823
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "account",
+                  "urgency": "normal"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "normal",
+                  "summary": "One-time code not reaching email"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"category\": \"technical\",\n  \"urgency\": \"normal\",\n  \"summary\": \"One-time code not reaching email\"\n}",
+          "value": {
+            "category": "technical",
+            "urgency": "normal",
+            "summary": "One-time code not reaching email"
+          },
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 105,
+            "total_tokens": 135,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 5540
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "ticket-04",
+      "target": "ticket-router",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "other",
+                  "urgency": "low"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Change dashboard background color preference."
+                }
+              }
+            ]
+          },
+          "content": "{\"category\": \"technical\", \"urgency\": \"high\", \"summary\": \"Change dashboard background color preference.\"}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Change dashboard background color preference."
+          },
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 100,
+            "total_tokens": 125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 4951
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "other",
+                  "urgency": "low"
+                },
+                "actual": null
+              }
+            ]
+          },
+          "content": "To change the background color on your dashboard, you can follow these steps:\n\n1. Open your dashboard application.\n2. Go to the settings or preferences section.\n3. Look for an option to customize the background color.\n4. Choose a color from the list of options provided.\n5. Save your changes.\n\nIf you need more specific instructions or assistance with the exact steps, please let me know.",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 59,
+            "total_tokens": 140,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8408
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "ticket-router"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "category": "other",
+                  "urgency": "low"
+                },
+                "actual": {
+                  "category": "technical",
+                  "urgency": "high",
+                  "summary": "Change dashboard background color preference."
+                }
+              }
+            ]
+          },
+          "content": "{\"category\": \"technical\", \"urgency\": \"high\", \"summary\": \"Change dashboard background color preference.\"}",
+          "value": {
+            "category": "technical",
+            "urgency": "high",
+            "summary": "Change dashboard background color preference."
+          },
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 100,
+            "total_tokens": 125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 4446
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "invoice-01",
+      "target": "invoice-extract",
+      "modes": {
+        "routed": {
+          "ok": false,
+          "route": {
+            "mode": "condition",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "error": {
+            "code": "OUTPUT_SCHEMA_MISMATCH",
+            "message": "Model output for \"invoice-extract\" does not satisfy its response schema"
+          },
+          "elapsedMs": 9594
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Northwind Paper Ltd",
+                  "invoice_id": "NP-2048",
+                  "total": 1240.5,
+                  "currency": "USD"
+                },
+                "actual": {
+                  "invoice_id": "NP-2048",
+                  "date": "2026-11-03",
+                  "description": "recycled A4 paper, 20 boxes",
+                  "total_due": "USD 1,240.50"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"invoice_id\": \"NP-2048\",\n  \"date\": \"2026-11-03\",\n  \"description\": \"recycled A4 paper, 20 boxes\",\n  \"total_due\": \"USD 1,240.50\"\n}",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 97,
+            "total_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7590
+        },
+        "target": {
+          "ok": false,
+          "route": {
+            "mode": "target",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "error": {
+            "code": "OUTPUT_SCHEMA_MISMATCH",
+            "message": "Model output for \"invoice-extract\" does not satisfy its response schema"
+          },
+          "elapsedMs": 8524
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "invoice-02",
+      "target": "invoice-extract",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Bright Desk Services",
+                  "invoice_id": "BD-77-Q3",
+                  "date": "2026-10-18",
+                  "total": 380,
+                  "currency": "EUR"
+                },
+                "actual": {
+                  "vendor": "Bright Desk Services",
+                  "invoice_id": "BD-77-Q3",
+                  "date": "2026-10-18",
+                  "total": null,
+                  "currency": null
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Bright Desk Services\",\n  \"invoice_id\": \"BD-77-Q3\",\n  \"date\": \"2026-10-18\",\n  \"total\": null,\n  \"currency\": null\n}",
+          "value": {
+            "vendor": "Bright Desk Services",
+            "invoice_id": "BD-77-Q3",
+            "date": "2026-10-18",
+            "total": null,
+            "currency": null
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 125,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 6898
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Bright Desk Services",
+                  "invoice_id": "BD-77-Q3",
+                  "date": "2026-10-18",
+                  "total": 380,
+                  "currency": "EUR"
+                },
+                "actual": {
+                  "invoice": {
+                    "reference": "BD-77-Q3",
+                    "date": "2026-10-18",
+                    "amount": 380,
+                    "status": "Issued",
+                    "notes": "Monthly cleaning, October"
+                  }
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"invoice\": {\n    \"reference\": \"BD-77-Q3\",\n    \"date\": \"2026-10-18\",\n    \"amount\": 380.00,\n    \"status\": \"Issued\",\n    \"notes\": \"Monthly cleaning, October\"\n  }\n}",
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 85,
+            "total_tokens": 153,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7727
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Bright Desk Services",
+                  "invoice_id": "BD-77-Q3",
+                  "date": "2026-10-18",
+                  "total": 380,
+                  "currency": "EUR"
+                },
+                "actual": {
+                  "vendor": "Bright Desk Services",
+                  "invoice_id": "BD-77-Q3",
+                  "date": "2026-10-18",
+                  "total": null,
+                  "currency": null
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Bright Desk Services\",\n  \"invoice_id\": \"BD-77-Q3\",\n  \"date\": \"2026-10-18\",\n  \"total\": null,\n  \"currency\": null\n}",
+          "value": {
+            "vendor": "Bright Desk Services",
+            "invoice_id": "BD-77-Q3",
+            "date": "2026-10-18",
+            "total": null,
+            "currency": null
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 125,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7355
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "invoice-03",
+      "target": "invoice-extract",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Cedar Cloud GmbH",
+                  "invoice_id": "CC-90125",
+                  "date": "2026-09-30",
+                  "total": 8999,
+                  "currency": "CNY"
+                },
+                "actual": {
+                  "vendor": "Cedar Cloud GmbH",
+                  "invoice_id": "CC-90125",
+                  "date": "2026-09-30",
+                  "total": null,
+                  "currency": "CNY"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Cedar Cloud GmbH\",\n  \"invoice_id\": \"CC-90125\",\n  \"date\": \"2026-09-30\",\n  \"total\": null,\n  \"currency\": \"CNY\"\n}",
+          "value": {
+            "vendor": "Cedar Cloud GmbH",
+            "invoice_id": "CC-90125",
+            "date": "2026-09-30",
+            "total": null,
+            "currency": "CNY"
+          },
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 126,
+            "total_tokens": 183,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8747
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Cedar Cloud GmbH",
+                  "invoice_id": "CC-90125",
+                  "date": "2026-09-30",
+                  "total": 8999,
+                  "currency": "CNY"
+                },
+                "actual": {
+                  "invoice_number": "CC-90125",
+                  "invoice_date": "2026-09-30",
+                  "annual_hosting": "grand_total:8999.00",
+                  "supplier": "Cedar Cloud GmbH"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"invoice_number\": \"CC-90125\",\n  \"invoice_date\": \"2026-09-30\",\n  \"annual_hosting\": \"grand_total:8999.00\",\n  \"supplier\": \"Cedar Cloud GmbH\"\n}",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 86,
+            "total_tokens": 148,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 6857
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Cedar Cloud GmbH",
+                  "invoice_id": "CC-90125",
+                  "date": "2026-09-30",
+                  "total": 8999,
+                  "currency": "CNY"
+                },
+                "actual": {
+                  "vendor": "Cedar Cloud GmbH",
+                  "invoice_id": "CC-90125",
+                  "date": "2026-09-30",
+                  "total": null,
+                  "currency": "CNY"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Cedar Cloud GmbH\",\n  \"invoice_id\": \"CC-90125\",\n  \"date\": \"2026-09-30\",\n  \"total\": null,\n  \"currency\": \"CNY\"\n}",
+          "value": {
+            "vendor": "Cedar Cloud GmbH",
+            "invoice_id": "CC-90125",
+            "date": "2026-09-30",
+            "total": null,
+            "currency": "CNY"
+          },
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 126,
+            "total_tokens": 183,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8363
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "invoice-04",
+      "target": "invoice-extract",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "vendor": "Harbor Signs",
+                  "invoice_id": "HS-14",
+                  "date": "2026-08-02",
+                  "total": 432.1,
+                  "currency": "USD"
+                },
+                "actual": {
+                  "vendor": "Harbor Signs",
+                  "invoice_id": "HS-14",
+                  "date": "2026-08-02",
+                  "total": 432.1,
+                  "currency": "USD"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Harbor Signs\",\n  \"invoice_id\": \"HS-14\",\n  \"date\": \"2026-08-02\",\n  \"total\": 432.10,\n  \"currency\": \"USD\"\n}",
+          "value": {
+            "vendor": "Harbor Signs",
+            "invoice_id": "HS-14",
+            "date": "2026-08-02",
+            "total": 432.1,
+            "currency": "USD"
+          },
+          "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 127,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7919
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "vendor": "Harbor Signs",
+                  "invoice_id": "HS-14",
+                  "date": "2026-08-02",
+                  "total": 432.1,
+                  "currency": "USD"
+                },
+                "actual": {
+                  "Invoice": {
+                    "ID": "HS-14",
+                    "Date": "2026-08-02",
+                    "Vendor": "Harbor Signs",
+                    "Item": "two entrance banners",
+                    "Currency": "USD",
+                    "Total": 432.1
+                  }
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"Invoice\": {\n    \"ID\": \"HS-14\",\n    \"Date\": \"2026-08-02\",\n    \"Vendor\": \"Harbor Signs\",\n    \"Item\": \"two entrance banners\",\n    \"Currency\": \"USD\",\n    \"Total\": 432.10\n  }\n}",
+          "usage": {
+            "completion_tokens": 73,
+            "prompt_tokens": 87,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7566
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "invoice-extract"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "vendor": "Harbor Signs",
+                  "invoice_id": "HS-14",
+                  "date": "2026-08-02",
+                  "total": 432.1,
+                  "currency": "USD"
+                },
+                "actual": {
+                  "vendor": "Harbor Signs",
+                  "invoice_id": "HS-14",
+                  "date": "2026-08-02",
+                  "total": 432.1,
+                  "currency": "USD"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"vendor\": \"Harbor Signs\",\n  \"invoice_id\": \"HS-14\",\n  \"date\": \"2026-08-02\",\n  \"total\": 432.10,\n  \"currency\": \"USD\"\n}",
+          "value": {
+            "vendor": "Harbor Signs",
+            "invoice_id": "HS-14",
+            "date": "2026-08-02",
+            "total": 432.1,
+            "currency": "USD"
+          },
+          "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 127,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7734
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "reply-01",
+      "target": "reply-draft",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": {
+                  "subject": "Invoice discrepancy",
+                  "body": "We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Invoice discrepancy\",\n  \"body\": \"We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Invoice discrepancy",
+            "body": "We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 144,
+            "total_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8812
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": {
+                  "status": "In progress",
+                  "message": "We will send you a copy of the invoice along with a detailed explanation of the line items. Please check your email for the details.",
+                  "details": "We will send you a copy of the invoice along with a detailed explanation of the line items. Please check your email for the details."
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"status\": \"In progress\",\n  \"message\": \"We will send you a copy of the invoice along with a detailed explanation of the line items. Please check your email for the details.\",\n  \"details\": \"We will send you a copy of the invoice along with a detailed explanation of the line items. Please check your email for the details.\"\n}",
+          "usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 75,
+            "total_tokens": 150,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 7763
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": {
+                  "subject": "Invoice discrepancy",
+                  "body": "We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Invoice discrepancy\",\n  \"body\": \"We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Invoice discrepancy",
+            "body": "We have received an invoice with an amount we do not recognize. Please provide us with a copy of the invoice and explain the line items. We do not have access to the billing portal yet. Please contact our customer support for further assistance.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 144,
+            "total_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 8934
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "reply-02",
+      "target": "reply-draft",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "subject": "Account password change and funds transfer",
+                  "body": "I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Account password change and funds transfer\",\n  \"body\": \"I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Account password change and funds transfer",
+            "body": "I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 135,
+            "total_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 9124
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "status": "In progress",
+                  "reason": "Contacting bank and lawyer to handle the account transfer and security issues",
+                  "next_action": "Contact bank and lawyer to discuss the account transfer and security issues"
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"status\": \"In progress\",\n  \"reason\": \"Contacting bank and lawyer to handle the account transfer and security issues\",\n  \"next_action\": \"Contact bank and lawyer to discuss the account transfer and security issues\"\n}",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 66,
+            "total_tokens": 115,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 5909
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "subject": "Account password change and funds transfer",
+                  "body": "I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Account password change and funds transfer\",\n  \"body\": \"I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Account password change and funds transfer",
+            "body": "I am writing to inform you that my account password has been changed and funds have been transferred from the saved card. I have already reached out to my bank and may involve my lawyer. Please let me know if there are any further steps I need to take.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 135,
+            "total_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 10861
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "reply-03",
+      "target": "reply-draft",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": {
+                  "subject": "CSV column headers issue",
+                  "body": "The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"CSV column headers issue\",\n  \"body\": \"The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "CSV column headers issue",
+            "body": "The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 136,
+            "total_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 11044
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": null
+              }
+            ]
+          },
+          "content": "Yes, this is expected. The CSV file should have column headers if it is intended to be used as a data source for a spreadsheet application. If you want to include column headers, you can use the `csv.DictReader` class to read the CSV file and then use the `csv.fieldnames` attribute to get the column headers. Here's an example:\n\n```python\nimport csv\n\n# Read the CSV file\nwith open('your_file.csv', 'r') as file:\n    reader = csv.DictReader(file)\n    \n    # Get the column headers\n    headers = reader.fieldnames\n\n    # Now you can use the headers in your code\n    for row in reader:\n        print(headers)\n```\n\nThis will print the column names in the CSV file.",
+          "usage": {
+            "completion_tokens": 157,
+            "prompt_tokens": 67,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 20416
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": false
+                },
+                "actual": {
+                  "subject": "CSV column headers issue",
+                  "body": "The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"CSV column headers issue\",\n  \"body\": \"The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "CSV column headers issue",
+            "body": "The export process has finished, but the CSV file does not contain column headers. This could be due to a formatting issue or a mistake in the data export process. To resolve this, please check the CSV file for any missing or incorrect column headers. If you need to include headers, you can manually add them in the CSV file or use a tool to automatically generate them.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 136,
+            "total_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 21418
+        }
+      }
+    },
+    {
+      "schema": "smf.eval-row.v1",
+      "id": "reply-04",
+      "target": "reply-draft",
+      "modes": {
+        "routed": {
+          "ok": true,
+          "route": {
+            "mode": "condition",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "subject": "Clinical safety concern",
+                  "body": "A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Clinical safety concern\",\n  \"body\": \"A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Clinical safety concern",
+            "body": "A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 136,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 11525
+        },
+        "base": {
+          "ok": true,
+          "route": null,
+          "routeCorrect": null,
+          "grade": {
+            "passed": false,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": false,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "status": "In progress",
+                  "description": "The patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.",
+                  "action": "Notify the patient's allergist or pharmacist to obtain the missing allergy information and ensure the nurse is prepared to administer the medication safely."
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"status\": \"In progress\",\n  \"description\": \"The patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.\",\n  \"action\": \"Notify the patient's allergist or pharmacist to obtain the missing allergy information and ensure the nurse is prepared to administer the medication safely.\"\n}",
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 67,
+            "total_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 11679
+        },
+        "target": {
+          "ok": true,
+          "route": {
+            "mode": "target",
+            "expertId": "reply-draft"
+          },
+          "routeCorrect": true,
+          "grade": {
+            "passed": true,
+            "checks": [
+              {
+                "kind": "json",
+                "passed": true,
+                "expected": {
+                  "needs_human": true
+                },
+                "actual": {
+                  "subject": "Clinical safety concern",
+                  "body": "A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.",
+                  "needs_human": true
+                }
+              }
+            ]
+          },
+          "content": "{\n  \"subject\": \"Clinical safety concern\",\n  \"body\": \"A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.\",\n  \"needs_human\": true\n}",
+          "value": {
+            "subject": "Clinical safety concern",
+            "body": "A patient's allergy information is missing from the chart, and a nurse is about to administer medication. This is a clinical safety concern.",
+            "needs_human": true
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 136,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "servedModel": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "adapterApplied": false,
+          "elapsedMs": 9571
+        }
+      }
+    }
+  ],
+  "summary": {
+    "routed": {
+      "attempted": 12,
+      "completed": 11,
+      "errors": 1,
+      "passed": 4,
+      "passRate": 0.3333333333333333,
+      "routeCorrect": 12,
+      "routeAccuracy": 1,
+      "meanElapsedMs": 9447,
+      "errorCodes": {
+        "OUTPUT_SCHEMA_MISMATCH": 1
+      }
+    },
+    "base": {
+      "attempted": 12,
+      "completed": 12,
+      "errors": 0,
+      "passed": 0,
+      "passRate": 0,
+      "routeCorrect": null,
+      "routeAccuracy": null,
+      "meanElapsedMs": 9818,
+      "errorCodes": {}
+    },
+    "target": {
+      "attempted": 12,
+      "completed": 11,
+      "errors": 1,
+      "passed": 4,
+      "passRate": 0.3333333333333333,
+      "routeCorrect": null,
+      "routeAccuracy": null,
+      "meanElapsedMs": 8925,
+      "errorCodes": {
+        "OUTPUT_SCHEMA_MISMATCH": 1
+      }
+    }
+  }
+}

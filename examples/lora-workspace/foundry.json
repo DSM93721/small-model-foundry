@@ -1,0 +1,20 @@
+{
+  "schema": "smf.workspace.v1",
+  "name": "sentiment-lora-template",
+  "base": {
+    "model": "qwen2.5:0.5b",
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "contextTokens": 1024,
+    "requestTimeoutMs": 120000
+  },
+  "routing": {
+    "fallback": "reject"
+  },
+  "limits": {
+    "maxInputChars": 4000,
+    "maxOutputTokens": 128,
+    "maxTags": 16
+  },
+  "expertsDir": "experts",
+  "traceFile": ".smf/traces.jsonl"
+}

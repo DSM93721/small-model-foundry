@@ -1,0 +1,37 @@
+{
+  "schema": "smf.expert.v1",
+  "id": "invoice-extract",
+  "version": "1.0.0",
+  "description": "Extract a compact structured invoice record from pasted invoice text.",
+  "when": {
+    "intents": ["invoice.extract"]
+  },
+  "priority": 20,
+  "adapter": {
+    "kind": "prompt"
+  },
+  "system": "You extract invoice fields. Return exactly one JSON object with keys vendor, invoice_id, date, total, currency. Copy vendor, invoice_id, date, and currency from the text. total is a JSON number without a currency symbol. Use null only when a field is genuinely absent. Do not wrap the JSON in prose.",
+  "userTemplate": "Invoice text:\n{{input}}",
+  "response": {
+    "format": "json",
+    "extract": "strict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vendor", "invoice_id", "date", "total", "currency"],
+      "properties": {
+        "vendor": { "type": ["string", "null"] },
+        "invoice_id": { "type": ["string", "null"] },
+        "date": { "type": ["string", "null"] },
+        "total": { "type": ["number", "null"] },
+        "currency": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "decode": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 12,
+    "maxTokens": 140
+  }
+}

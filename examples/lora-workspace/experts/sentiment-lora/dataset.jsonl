@@ -1,0 +1,16 @@
+{"id":"sent-01","input":"The replacement arrived early and works perfectly.","output":{"label":"positive","rationale":"Early arrival and working perfectly are positive."}}
+{"id":"sent-02","input":"Support replied within minutes and solved my problem.","output":{"label":"positive","rationale":"Fast reply and solved problem are positive."}}
+{"id":"sent-03","input":"I love the new dashboard; it is much easier to use.","output":{"label":"positive","rationale":"Love and easier to use are positive."}}
+{"id":"sent-04","input":"The update fixed the crash and the app feels fast now.","output":{"label":"positive","rationale":"Fixed crash and fast app are positive."}}
+{"id":"sent-05","input":"Billing was clear and the refund arrived on time.","output":{"label":"positive","rationale":"Clear billing and timely refund are positive."}}
+{"id":"sent-06","input":"The export is exactly what our finance team needed.","output":{"label":"positive","rationale":"Exactly what the team needed is positive."}}
+{"id":"sent-07","input":"The app crashes every time I open a report.","output":{"label":"negative","rationale":"Repeated crashes are negative."}}
+{"id":"sent-08","input":"I was charged twice and support has not replied.","output":{"label":"negative","rationale":"Double charge and no reply are negative."}}
+{"id":"sent-09","input":"The new layout is confusing and slower than before.","output":{"label":"negative","rationale":"Confusing and slower are negative."}}
+{"id":"sent-10","input":"My export failed again and I lost an hour of work.","output":{"label":"negative","rationale":"Failed export and lost time are negative."}}
+{"id":"sent-11","input":"The instructions were wrong, so setup took all afternoon.","output":{"label":"negative","rationale":"Wrong instructions and long setup are negative."}}
+{"id":"sent-12","input":"Cancelling my plan should not require three phone calls.","output":{"label":"negative","rationale":"Three calls to cancel is a complaint."}}
+{"id":"sent-13","input":"The report loaded and showed the usual numbers.","output":{"label":"neutral","rationale":"Routine loading and usual numbers are neutral."}}
+{"id":"sent-14","input":"I received the invoice by email this morning.","output":{"label":"neutral","rationale":"Receiving an invoice is a factual report."}}
+{"id":"sent-15","input":"Can I export the table as CSV?","output":{"label":"neutral","rationale":"A capability question has no sentiment."}}
+{"id":"sent-16","input":"The meeting about the migration is scheduled for Tuesday.","output":{"label":"neutral","rationale":"A scheduling statement is neutral."}}
